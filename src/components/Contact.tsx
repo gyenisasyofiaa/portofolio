@@ -1,19 +1,19 @@
 "use client";
-
+ 
 import { useState } from "react";
-
+ 
 type ContactItem = {
   title: string;
   value: string;
   href?: string;
   external?: boolean;
 };
-
+ 
 const contacts: ContactItem[] = [
   {
     title: "Email",
-    value: "gyenisofiaa@gmail.com",
-    href: "mailto:gyenisofiaa@gmail.com",
+    value: "gyenisasyofiaa@gmail.com",
+    href: "mailto:gyenisasyofiaa@gmail.com",
   },
   {
     title: "GitHub",
@@ -34,7 +34,7 @@ const contacts: ContactItem[] = [
     external: true,
   },
 ];
-
+ 
 function ContactCard({
   contact,
   onWhatsAppClick,
@@ -47,11 +47,11 @@ function ContactCard({
       <h3 className="text-lg font-semibold text-gray-900">
         {contact.title}
       </h3>
-
+ 
       <p className="mt-2 text-gray-600">{contact.value}</p>
     </>
   );
-
+ 
   // WhatsApp membuka dialog Contact Form
   if (contact.title === "WhatsApp") {
     return (
@@ -64,7 +64,7 @@ function ContactCard({
       </button>
     );
   }
-
+ 
   // Contact lainnya tetap menggunakan link
   return (
     <a
@@ -77,55 +77,55 @@ function ContactCard({
     </a>
   );
 }
-
+ 
 export default function Contact() {
   const [isOpen, setIsOpen] = useState(false);
-
+ 
   // Mengirim data form ke WhatsApp
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
+ 
     const formData = new FormData(event.currentTarget);
-
+ 
     const name = formData.get("name");
     const email = formData.get("email");
     const project = formData.get("project");
-
+ 
     const message = `Halo, saya ${name}.
-
+ 
 ${project}`;
-
+ 
     const whatsappUrl = `https://wa.me/6282286764277?text=${encodeURIComponent(
       message
     )}`;
-
+ 
     // Membuka WhatsApp di browser baru
     window.open(whatsappUrl, "_blank");
-
+ 
     // Menutup dialog
     setIsOpen(false);
   };
-
+ 
   return (
     <section id="contact" className="border-t bg-white">
       <div className="mx-auto max-w-6xl px-6 py-24">
-
+ 
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
             Contact
           </p>
-
+ 
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
             Mari Terhubung
           </h2>
-
+ 
           <p className="mt-6 text-lg leading-8 text-gray-600">
             Jika ingin berdiskusi, berkolaborasi, atau mengetahui lebih lanjut
             tentang saya dan project yang saya kerjakan, silakan hubungi saya.
           </p>
         </div>
-
+ 
         {/* Info Grid */}
         <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2">
           {contacts.map((contact) => (
@@ -137,13 +137,13 @@ ${project}`;
           ))}
         </div>
       </div>
-
+ 
       {/* Dialog Contact Form */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6">
-
+ 
           <div className="w-full max-w-3xl rounded-2xl bg-white p-8 shadow-xl md:p-10">
-
+ 
             {/* Contact Form */}
             <form
               className="space-y-6"
@@ -156,7 +156,7 @@ ${project}`;
                 >
                   Enter your name
                 </label>
-
+ 
                 <input
                   id="name"
                   name="name"
@@ -166,7 +166,7 @@ ${project}`;
                   className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-gray-900"
                 />
               </div>
-
+ 
               <div>
                 <label
                   htmlFor="project"
@@ -174,7 +174,7 @@ ${project}`;
                 >
                   Describe your project
                 </label>
-
+ 
                 <textarea
                   id="project"
                   name="project"
@@ -184,7 +184,7 @@ ${project}`;
                   className="w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none transition focus:border-gray-900"
                 />
               </div>
-
+ 
               {/* Buttons */}
               <div className="flex justify-end gap-3">
                 <button
@@ -194,7 +194,7 @@ ${project}`;
                 >
                   Cancel
                 </button>
-
+ 
                 <button
                   type="submit"
                   className="rounded-lg bg-gray-900 px-6 py-3 font-semibold text-white transition hover:bg-gray-700"
@@ -203,7 +203,7 @@ ${project}`;
                 </button>
               </div>
             </form>
-
+ 
           </div>
         </div>
       )}
